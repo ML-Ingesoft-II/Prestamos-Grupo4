@@ -19,6 +19,12 @@ Laboratorio 6 — Ingeniería de Software II (UNAL 2026-II).
 
 ## Comandos
 
+Verificación completa (compila, ejecuta las pruebas, valida la cobertura y empaqueta). Es el mismo comando que corre el pipeline de CI:
+
+```bash
+mvn -B verify
+```
+
 Ejecutar las pruebas:
 
 ```bash
