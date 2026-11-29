@@ -20,6 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
+          cache: maven
 
       - name: Ejecutar pruebas y verificación
         run: mvn -B verify
@@ -45,6 +46,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
 
       - name: Empaquetar la aplicación
         run: mvn -B package -DskipTests
