@@ -44,3 +44,17 @@ El reporte HTML queda disponible en:
 ```
 target/site/jacoco/index.html
 ```
+
+## Pipeline de CI
+
+El flujo de integración continua ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) se ejecuta en cada `push` a `main` y en cada `pull_request`:
+
+- **Jobs:**
+  - `test`: compila, ejecuta las pruebas unitarias y de integración, y valida la cobertura mínima del 80 % con JaCoCo (`mvn -B verify`).
+  - `build`: depende de `test` (`needs: test`), empaqueta la aplicación (`mvn -B package -DskipTests`) usando Java 21 y publica el `.jar`.
+- **Matriz:** el job `test` se ejecuta en paralelo sobre `ubuntu-latest` con Java `17` y `21` (distribución `temurin`).
+- **Caché:** `actions/setup-java@v6` utiliza `cache: maven` para reutilizar las dependencias descargadas en `~/.m2/repository` entre ejecuciones.
+- **Artefactos:**
+  - `reportes-java-17` y `reportes-java-21`: reportes de Surefire (`target/surefire-reports`) y JaCoCo (`target/site/jacoco`), publicados siempre (`if: always()`).
+  - `aplicacion`: archivo empaquetado (`target/*.jar`) producido por el job `build`.
+- **Checks exigidos:** la rama `main` está protegida mediante *ruleset* (sin `push` directo; requiere *pull request* aprobado) y exige que pasen los checks `test (17)` y `test (21)`.
