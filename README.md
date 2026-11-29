@@ -1,3 +1,5 @@
+[![CI](https://github.com/ML-Ingesoft-II/Prestamos-Grupo4/actions/workflows/ci.yml/badge.svg)](https://github.com/ML-Ingesoft-II/Prestamos-Grupo4/actions/workflows/ci.yml)
+
 # Prestamos-Grupo4
 
 Laboratorio 6 — Ingeniería de Software II (UNAL 2026-II).
