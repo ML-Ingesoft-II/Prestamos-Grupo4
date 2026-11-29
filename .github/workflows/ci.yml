@@ -8,6 +8,35 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['17', '21']
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Java ${{ matrix.java }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Ejecutar pruebas y verificación
+        run: mvn -B verify
+
+      - name: Publicar reportes de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-java-${{ matrix.java }}
+          path: |
+            target/site/jacoco
+            target/surefire-reports
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
         uses: actions/checkout@v7
@@ -17,15 +46,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
 
-      - name: Ejecutar pruebas y verificación
-        run: mvn -B verify
+      - name: Empaquetar la aplicación
+        run: mvn -B package -DskipTests
 
-      - name: Publicar reportes de pruebas y cobertura
-        if: always()
+      - name: Publicar el .jar
         uses: actions/upload-artifact@v7
         with:
-          name: reportes
-          path: |
-            target/site/jacoco
-            target/surefire-reports
+          name: aplicacion
+          path: target/*.jar
