@@ -23,7 +23,11 @@ jobs:
           cache: maven
 
       - name: Ejecutar pruebas y verificación
-        run: mvn -B verify
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          echo "Verificando secreto: $JWT_SECRET"
+          mvn -B verify
 
       - name: Publicar reportes de pruebas y cobertura
         if: always()
